@@ -62,7 +62,8 @@
   .nav.scrolled .menu-btn{color:var(--ink)}
 
   /* HERO */
-  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding-block:120px 80px;background:#3BBFC0 url("assets/hero-conchita.png") right bottom/cover no-repeat;color:var(--white);overflow:hidden}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding-block:120px 80px;background:#3BBFC0;color:var(--white);overflow:hidden;isolation:isolate}
+  .hero-foto{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
   .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,74,92,.78) 0%,rgba(15,74,92,.45) 45%,rgba(15,74,92,0) 70%)}
   .hero .wrap{position:relative;width:100%}
   .hero-copy{max-width:640px}
@@ -85,7 +86,7 @@
   /* ABOUT */
   .about .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,7vw,96px);align-items:center}
   .about-visual{position:relative;aspect-ratio:4/5;max-width:100%;border-radius:var(--radius);background:var(--sky-soft);overflow:hidden}
-  .about-visual img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+  .about-visual img{width:100%;height:100%;object-fit:cover}
   .about-visual .quote{position:absolute;left:0;right:0;bottom:0;padding:28px;background:linear-gradient(transparent,rgba(15,74,92,.85));color:var(--white);font-size:.9rem}
   .about-visual .quote em{font-family:"Anton",sans-serif;font-style:normal;text-transform:uppercase;font-size:1.3rem;display:block;line-height:1.1}
   .about h2{font-size:clamp(2.4rem,5vw,4rem);margin:14px 0 24px;color:var(--ink)}
@@ -111,6 +112,9 @@
   .card:hover .card-media img{transform:scale(1.05)}
   .card-media.panel{display:grid;place-items:center;color:var(--white)}
   .card-media.panel span{font-family:"Mrs Saint Delafield",cursive;font-size:4.2rem;line-height:1}
+  .card-media.panel img{position:absolute;inset:0}
+  .card-media.panel img[hidden]{display:none}
+  .card-media.panel:has(img:not([hidden])) span{display:none}
   .card-media.p-teal{background:linear-gradient(135deg,var(--teal),var(--teal-deep))}
   .card-media.p-sky{background:linear-gradient(135deg,var(--sky),var(--teal))}
   .card-media.p-stone{background:linear-gradient(135deg,var(--stone),#8b857f)}
@@ -181,7 +185,7 @@
   .team{background:var(--sky-soft)}
   .team .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(36px,6vw,80px);align-items:center}
   .team-photo{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;max-width:100%;box-shadow:0 30px 60px -35px rgba(0,0,0,.35)}
-  .team-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+  .team-photo img{width:100%;height:100%;object-fit:cover}
   .team h2{font-size:clamp(2.4rem,5vw,4rem);margin:14px 0 22px}
   .team h2 .script{color:var(--teal);font-size:1.1em;display:block}
   .team p{color:var(--ink-soft);margin:0 0 16px}
@@ -252,6 +256,10 @@
 
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
   .reveal.in{opacity:1;transform:none}
+  /* Fotos editables: --x/--y encuadre, --z acercamiento; terminación m = celular y tablet */
+  img[data-foto]{object-position:var(--x,50%) var(--y,50%);transform-origin:var(--x,50%) var(--y,50%);scale:var(--z,1)}
+  @media (max-width:960px){img[data-foto]{object-position:var(--xm,var(--x,50%)) var(--ym,var(--y,50%));transform-origin:var(--xm,var(--x,50%)) var(--ym,var(--y,50%));scale:var(--zm,var(--z,1))}}
+
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
   @media (max-width:960px){
@@ -268,7 +276,8 @@
     .nav ul a{color:var(--ink)}
     .menu-btn{display:block}
     /* Foto grande; el texto empieza bajo la barbilla y el difuminado cierra antes de que termine la imagen */
-    .hero{--hero-img:max(100svh,640px);background-size:auto var(--hero-img);background-position:88% top;align-items:flex-end;padding-block:calc(var(--hero-img) * .76) 40px}
+    .hero{--hero-img:max(100svh,640px);align-items:flex-end;padding-block:calc(var(--hero-img) * .76) 40px}
+    .hero-foto{height:var(--hero-img)}
     .hero::before{background:linear-gradient(180deg,rgba(15,74,92,.08) 0,rgba(15,74,92,.1) calc(var(--hero-img) * .6),rgba(15,74,92,.82) calc(var(--hero-img) * .76),rgba(15,74,92,.96) calc(var(--hero-img) * .88),#0f4a5c calc(var(--hero-img) * .97),#0f4a5c 100%)}
     .hero-sign{display:none}
   }
@@ -307,6 +316,7 @@
 <main>
   <!-- HERO -->
   <section class="hero" id="inicio">
+    <img data-foto="portada" class="hero-foto" src="assets/hero-conchita.png" alt="Conchita López, fundadora de Estética Conchita" fetchpriority="high" style="--x:100%;--y:100%;--xm:88%;--ym:0%">
     <div class="wrap">
       <div class="hero-copy">
         <span class="eyebrow">Estilistas profesionales &amp; spa · San Ángel, CDMX</span>
@@ -335,7 +345,7 @@
   <section class="about" id="nosotros">
     <div class="wrap">
       <div class="about-visual reveal">
-        <img src="assets/fotos/recepcion.jpg" alt="Recepción de Estética Conchita con el logotipo en la pared" loading="lazy">
+        <img data-foto="nosotros" src="assets/fotos/recepcion.jpg" alt="Recepción de Estética Conchita con el logotipo en la pared" loading="lazy" style="--x:50%;--y:35%">
         <div class="quote"><em>“Si te ves bien, te sientes bien.”</em>— Conchita López</div>
       </div>
       <div class="reveal">
@@ -372,63 +382,63 @@
 
       <div class="grid" id="serviceGrid">
         <article class="card reveal" data-cat="cabello">
-          <div class="card-media"><img src="assets/fotos/corte-caballero.jpg" alt="Cliente con corte de caballero rizado recién terminado" loading="lazy" style="object-position:50% 30%"></div>
+          <div class="card-media"><img data-foto="servicio-cortes" src="assets/fotos/corte-caballero.jpg" alt="Cliente con corte de caballero rizado recién terminado" loading="lazy" style="--x:50%;--y:30%"></div>
           <span class="num">01</span>
           <h3>Cortes</h3>
           <p>Cortes de dama y caballero con estilizado, adaptados a tus facciones y a las tendencias de temporada.</p>
           <ul><li>Dama</li><li>Caballero</li><li>Corte + estilizado</li></ul>
         </article>
         <article class="card reveal" data-cat="cabello">
-          <div class="card-media"><img src="assets/fotos/color-circulo.jpg" alt="Estilista aplicando color junto al círculo cromático" loading="lazy" style="object-position:50% 35%"><span class="brand-tag">Colorimetría</span></div>
+          <div class="card-media"><img data-foto="servicio-color" src="assets/fotos/color-circulo.jpg" alt="Estilista aplicando color junto al círculo cromático" loading="lazy" style="--x:50%;--y:35%"><span class="brand-tag" data-foto-etiqueta="servicio-color">Colorimetría</span></div>
           <span class="num">02</span>
           <h3>Color</h3>
           <p>Tintes, balayage, rubios y corrección de color. Trabajamos con círculo cromático para un tono vibrante y luminoso.</p>
           <ul><li>Tinte completo</li><li>Balayage</li><li>Corrección</li></ul>
         </article>
         <article class="card reveal" data-cat="cabello">
-          <div class="card-media"><img src="assets/fotos/resultado-ondas.jpg" alt="Cabello castaño con ondas definidas visto de espalda" loading="lazy" style="object-position:50% 45%"></div>
+          <div class="card-media"><img data-foto="servicio-peinados" src="assets/fotos/resultado-ondas.jpg" alt="Cabello castaño con ondas definidas visto de espalda" loading="lazy" style="--x:50%;--y:45%"></div>
           <span class="num">03</span>
           <h3>Peinados</h3>
           <p>Ondas, recogidos y peinados para bodas, graduaciones y eventos. Cada ocasión especial merece un peinado espectacular.</p>
           <ul><li>Novia</li><li>Ondas</li><li>Eventos</li></ul>
         </article>
         <article class="card reveal" data-cat="cabello">
-          <div class="card-media"><img src="assets/fotos/cabina-icon.jpg" alt="Cabina I.C.O.N. Touch Therapy con clienta en tratamiento" loading="lazy" style="object-position:50% 50%"><span class="brand-tag">I.C.O.N.</span></div>
+          <div class="card-media"><img data-foto="servicio-tratamientos" src="assets/fotos/cabina-icon.jpg" alt="Cabina I.C.O.N. Touch Therapy con clienta en tratamiento" loading="lazy" style="--x:50%;--y:50%"><span class="brand-tag" data-foto-etiqueta="servicio-tratamientos">I.C.O.N.</span></div>
           <span class="num">04</span>
           <h3>Tratamientos</h3>
           <p>Rituales I.C.O.N. Touch Therapy en cabina, Scalpcare con CBD y alaciado anti-frizz Brazilian Blowout.</p>
           <ul><li>Scalpcare</li><li>Rebalance</li><li>Brazilian Blowout</li></ul>
         </article>
         <article class="card reveal" data-cat="belleza">
-          <div class="card-media"><img src="assets/fotos/manicure.jpg" alt="Manicurista trabajando en las uñas de una clienta" loading="lazy" style="object-position:50% 55%"><span class="brand-tag">Jessica</span></div>
+          <div class="card-media"><img data-foto="servicio-manicure-y-nails" src="assets/fotos/manicure.jpg" alt="Manicurista trabajando en las uñas de una clienta" loading="lazy" style="--x:50%;--y:55%"><span class="brand-tag" data-foto-etiqueta="servicio-manicure-y-nails">Jessica</span></div>
           <span class="num">05</span>
           <h3>Manicure &amp; nails</h3>
           <p>Uñas elegantes y perfectas: manicure, pedicure y diseños con productos profesionales JESSICA.</p>
           <ul><li>Manicure</li><li>Pedicure</li><li>Diseño</li></ul>
         </article>
         <article class="card reveal" data-cat="belleza">
-          <div class="card-media panel p-teal" aria-hidden="true"><span>Glow</span></div>
+          <div class="card-media panel p-teal"><span aria-hidden="true">Glow</span><img data-foto="servicio-maquillaje" alt="" hidden style="--x:50%;--y:50%"></div>
           <span class="num">06</span>
           <h3>Maquillaje</h3>
           <p>Maquillaje social, de noche y de novia con cosmética mineral Youngblood, sobre una piel bien preparada.</p>
           <ul><li>Novia</li><li>Noche</li><li>Social</li></ul>
         </article>
         <article class="card reveal" data-cat="spa">
-          <div class="card-media panel p-sky" aria-hidden="true"><span>Fresh</span></div>
+          <div class="card-media panel p-sky"><span aria-hidden="true">Fresh</span><img data-foto="servicio-faciales" alt="" hidden style="--x:50%;--y:50%"></div>
           <span class="num">07</span>
           <h3>Faciales</h3>
           <p>Limpieza profunda, extracciones, facial para acné y facial para caballero con cosmética natural RINGANA.</p>
           <ul><li>Facial</li><li>Acné</li><li>Caballero</li></ul>
         </article>
         <article class="card reveal" data-cat="spa">
-          <div class="card-media panel p-stone" aria-hidden="true"><span>Piel</span></div>
+          <div class="card-media panel p-stone"><span aria-hidden="true">Piel</span><img data-foto="servicio-renovacion-de-piel" alt="" hidden style="--x:50%;--y:50%"></div>
           <span class="num">08</span>
           <h3>Renovación de piel</h3>
           <p>Peeling químico, microdermoabrasión y dermaplaning para una piel más lisa, uniforme y radiante.</p>
           <ul><li>Peeling</li><li>Microdermoabrasión</li><li>Dermaplaning</li></ul>
         </article>
         <article class="card reveal" data-cat="spa">
-          <div class="card-media panel p-teal" aria-hidden="true"><span>Cuerpo</span></div>
+          <div class="card-media panel p-teal"><span aria-hidden="true">Cuerpo</span><img data-foto="servicio-cuerpo-y-depilacion" alt="" hidden style="--x:50%;--y:50%"></div>
           <span class="num">09</span>
           <h3>Cuerpo &amp; depilación</h3>
           <p>Moldeado corporal, tratamiento de celulitis y depilación de cejas con hilo.</p>
@@ -447,15 +457,15 @@
         <p class="sub">Así es la magia de Estética Conchita: clientas y clientes reales, recién salidos de nuestro salón.</p>
       </div>
       <div class="results-grid reveal">
-        <button class="shot tall" type="button"><img src="assets/fotos/resultado-balayage.jpg" alt="Balayage dorado en cabello largo" loading="lazy"><span>Balayage</span></button>
-        <button class="shot" type="button"><img src="assets/fotos/resultado-madre-hija.jpg" alt="Madre e hija con ondas suaves, vistas de espalda" loading="lazy" style="object-position:50% 30%"><span>Mamá &amp; hija</span></button>
-        <button class="shot tall" type="button"><img src="assets/fotos/resultado-rubio-largo.jpg" alt="Cabello rubio largo y brillante tras tratamiento" loading="lazy"><span>Brillo I.C.O.N.</span></button>
-        <button class="shot" type="button"><img src="assets/fotos/resultado-rizos.jpg" alt="Corte de caballero con rizos definidos" loading="lazy" style="object-position:50% 30%"><span>Rizos</span></button>
-        <button class="shot" type="button"><img src="assets/fotos/resultado-senora.jpg" alt="Clienta con corte corto y peinado con volumen" loading="lazy" style="object-position:50% 25%"><span>Corte &amp; volumen</span></button>
-        <button class="shot" type="button"><img src="assets/fotos/resultado-bob.jpg" alt="Clienta sonriente con melena oscura recién cortada" loading="lazy" style="object-position:50% 30%"><span>Melena</span></button>
-        <button class="shot tall" type="button"><img src="assets/fotos/resultado-castano.jpg" alt="Cabello castaño oscuro con ondas, visto de espalda" loading="lazy"><span>Ondas</span></button>
-        <button class="shot" type="button"><img src="assets/fotos/resultado-lentes.jpg" alt="Clienta sonriente con cabello largo iluminado" loading="lazy" style="object-position:50% 25%"><span>Iluminación</span></button>
-        <button class="shot" type="button"><img src="assets/fotos/resultado-amigas.jpg" alt="Dos amigas con cabello largo y lacio" loading="lazy" style="object-position:50% 30%"><span>Lacio pulido</span></button>
+        <button class="shot tall" type="button"><img data-foto="resultado-1" src="assets/fotos/resultado-balayage.jpg" alt="Balayage dorado en cabello largo" loading="lazy" style="--x:50%;--y:50%"><span data-foto-etiqueta="resultado-1">Balayage</span></button>
+        <button class="shot" type="button"><img data-foto="resultado-2" src="assets/fotos/resultado-madre-hija.jpg" alt="Madre e hija con ondas suaves, vistas de espalda" loading="lazy" style="--x:50%;--y:30%"><span data-foto-etiqueta="resultado-2">Mamá &amp; hija</span></button>
+        <button class="shot tall" type="button"><img data-foto="resultado-3" src="assets/fotos/resultado-rubio-largo.jpg" alt="Cabello rubio largo y brillante tras tratamiento" loading="lazy" style="--x:50%;--y:50%"><span data-foto-etiqueta="resultado-3">Brillo I.C.O.N.</span></button>
+        <button class="shot" type="button"><img data-foto="resultado-4" src="assets/fotos/resultado-rizos.jpg" alt="Corte de caballero con rizos definidos" loading="lazy" style="--x:50%;--y:30%"><span data-foto-etiqueta="resultado-4">Rizos</span></button>
+        <button class="shot" type="button"><img data-foto="resultado-5" src="assets/fotos/resultado-senora.jpg" alt="Clienta con corte corto y peinado con volumen" loading="lazy" style="--x:50%;--y:25%"><span data-foto-etiqueta="resultado-5">Corte &amp; volumen</span></button>
+        <button class="shot" type="button"><img data-foto="resultado-6" src="assets/fotos/resultado-bob.jpg" alt="Clienta sonriente con melena oscura recién cortada" loading="lazy" style="--x:50%;--y:30%"><span data-foto-etiqueta="resultado-6">Melena</span></button>
+        <button class="shot tall" type="button"><img data-foto="resultado-7" src="assets/fotos/resultado-castano.jpg" alt="Cabello castaño oscuro con ondas, visto de espalda" loading="lazy" style="--x:50%;--y:50%"><span data-foto-etiqueta="resultado-7">Ondas</span></button>
+        <button class="shot" type="button"><img data-foto="resultado-8" src="assets/fotos/resultado-lentes.jpg" alt="Clienta sonriente con cabello largo iluminado" loading="lazy" style="--x:50%;--y:25%"><span data-foto-etiqueta="resultado-8">Iluminación</span></button>
+        <button class="shot" type="button"><img data-foto="resultado-9" src="assets/fotos/resultado-amigas.jpg" alt="Dos amigas con cabello largo y lacio" loading="lazy" style="--x:50%;--y:30%"><span data-foto-etiqueta="resultado-9">Lacio pulido</span></button>
       </div>
       <p style="margin-top:40px"><a class="btn btn-primary" href="https://www.instagram.com/esteticaconchita/" target="_blank" rel="noopener">Más transformaciones en Instagram</a></p>
     </div>
@@ -477,15 +487,15 @@
       </div>
     </div>
     <div class="reel reveal" tabindex="0" aria-label="Galería del equipo trabajando">
-      <button class="shot" type="button"><img src="assets/fotos/trabajo-brushing.jpg" alt="Estilista haciendo brushing con secadora a una clienta de cabello largo" loading="lazy"><span>Brushing</span></button>
-      <button class="shot" type="button"><img src="assets/fotos/trabajo-color.jpg" alt="Estilista aplicando color con brocha por secciones" loading="lazy"><span>Color</span></button>
-      <button class="shot" type="button"><img src="assets/fotos/trabajo-brazilian.jpg" alt="Estilista con mandil de Brazilian Blowout aplicando el tratamiento" loading="lazy"><span>Brazilian Blowout</span></button>
-      <button class="shot" type="button"><img src="assets/fotos/trabajo-lavado.jpg" alt="Estilistas atendiendo a una clienta en los lavabos" loading="lazy"><span>Lavado &amp; spa</span></button>
-      <button class="shot" type="button"><img src="assets/fotos/trabajo-corte.jpg" alt="Estilista cortando el cabello a un cliente" loading="lazy"><span>Caballero</span></button>
-      <button class="shot" type="button"><img src="assets/fotos/trabajo-colorimetria.jpg" alt="Estilista trabajando junto al círculo cromático de colorimetría" loading="lazy"><span>Colorimetría</span></button>
-      <button class="shot" type="button"><img src="assets/fotos/trabajo-peinado.jpg" alt="Estilista dando forma al cabello rubio con secadora" loading="lazy"><span>Peinado</span></button>
-      <button class="shot" type="button"><img src="assets/fotos/trabajo-unas.jpg" alt="Manicurista trabajando en la estación de uñas" loading="lazy"><span>Uñas</span></button>
-      <button class="shot" type="button"><img src="assets/fotos/trabajo-icon.jpg" alt="Equipo de estilistas frente al muro de I.C.O.N." loading="lazy"><span>Equipo I.C.O.N.</span></button>
+      <button class="shot" type="button"><img data-foto="salon-1" src="assets/fotos/trabajo-brushing.jpg" alt="Estilista haciendo brushing con secadora a una clienta de cabello largo" loading="lazy" style="--x:50%;--y:50%"><span data-foto-etiqueta="salon-1">Brushing</span></button>
+      <button class="shot" type="button"><img data-foto="salon-2" src="assets/fotos/trabajo-color.jpg" alt="Estilista aplicando color con brocha por secciones" loading="lazy" style="--x:50%;--y:50%"><span data-foto-etiqueta="salon-2">Color</span></button>
+      <button class="shot" type="button"><img data-foto="salon-3" src="assets/fotos/trabajo-brazilian.jpg" alt="Estilista con mandil de Brazilian Blowout aplicando el tratamiento" loading="lazy" style="--x:50%;--y:50%"><span data-foto-etiqueta="salon-3">Brazilian Blowout</span></button>
+      <button class="shot" type="button"><img data-foto="salon-4" src="assets/fotos/trabajo-lavado.jpg" alt="Estilistas atendiendo a una clienta en los lavabos" loading="lazy" style="--x:50%;--y:50%"><span data-foto-etiqueta="salon-4">Lavado &amp; spa</span></button>
+      <button class="shot" type="button"><img data-foto="salon-5" src="assets/fotos/trabajo-corte.jpg" alt="Estilista cortando el cabello a un cliente" loading="lazy" style="--x:50%;--y:50%"><span data-foto-etiqueta="salon-5">Caballero</span></button>
+      <button class="shot" type="button"><img data-foto="salon-6" src="assets/fotos/trabajo-colorimetria.jpg" alt="Estilista trabajando junto al círculo cromático de colorimetría" loading="lazy" style="--x:50%;--y:50%"><span data-foto-etiqueta="salon-6">Colorimetría</span></button>
+      <button class="shot" type="button"><img data-foto="salon-7" src="assets/fotos/trabajo-peinado.jpg" alt="Estilista dando forma al cabello rubio con secadora" loading="lazy" style="--x:50%;--y:50%"><span data-foto-etiqueta="salon-7">Peinado</span></button>
+      <button class="shot" type="button"><img data-foto="salon-8" src="assets/fotos/trabajo-unas.jpg" alt="Manicurista trabajando en la estación de uñas" loading="lazy" style="--x:50%;--y:50%"><span data-foto-etiqueta="salon-8">Uñas</span></button>
+      <button class="shot" type="button"><img data-foto="salon-9" src="assets/fotos/trabajo-icon.jpg" alt="Equipo de estilistas frente al muro de I.C.O.N." loading="lazy" style="--x:50%;--y:50%"><span data-foto-etiqueta="salon-9">Equipo I.C.O.N.</span></button>
     </div>
   </section>
 
@@ -493,7 +503,7 @@
   <section class="team" id="equipo">
     <div class="wrap">
       <figure class="team-photo reveal" style="margin:0">
-        <img src="assets/fotos/equipo.jpg" alt="Equipo de estilistas de Estética Conchita con uniforme negro en el salón" loading="lazy">
+        <img data-foto="equipo" src="assets/fotos/equipo.jpg" alt="Equipo de estilistas de Estética Conchita con uniforme negro en el salón" loading="lazy" style="--x:50%;--y:62%">
       </figure>
       <div class="reveal">
         <span class="eyebrow">Nuestro equipo</span>
@@ -501,9 +511,9 @@
         <p>Detrás de cada transformación hay un equipo de estilistas con años de oficio, productos profesionales de primer nivel y el mismo cariño con el que Conchita abrió las puertas hace más de 40 años.</p>
         <!-- Aquí irán las fotos individuales del personal -->
         <div class="space">
-          <button class="shot" type="button"><img src="assets/fotos/sala.jpg" alt="Sala de espera con sillones y ventanal" loading="lazy"><span>Sala</span></button>
-          <button class="shot" type="button"><img src="assets/fotos/boutique.jpg" alt="Boutique de productos con vitrinas y piso de mármol" loading="lazy"><span>Boutique</span></button>
-          <button class="shot" type="button"><img src="assets/fotos/tratamiento-vapor.jpg" alt="Clienta en tratamiento capilar con vaporizador" loading="lazy"><span>Spa capilar</span></button>
+          <button class="shot" type="button"><img data-foto="espacio-1" src="assets/fotos/sala.jpg" alt="Sala de espera con sillones y ventanal" loading="lazy" style="--x:50%;--y:50%"><span data-foto-etiqueta="espacio-1">Sala</span></button>
+          <button class="shot" type="button"><img data-foto="espacio-2" src="assets/fotos/boutique.jpg" alt="Boutique de productos con vitrinas y piso de mármol" loading="lazy" style="--x:50%;--y:50%"><span data-foto-etiqueta="espacio-2">Boutique</span></button>
+          <button class="shot" type="button"><img data-foto="espacio-3" src="assets/fotos/tratamiento-vapor.jpg" alt="Clienta en tratamiento capilar con vaporizador" loading="lazy" style="--x:50%;--y:50%"><span data-foto-etiqueta="espacio-3">Spa capilar</span></button>
         </div>
       </div>
     </div>
@@ -519,8 +529,8 @@
         <p style="margin-top:26px"><a class="btn btn-light" href="tel:+525556163937">Pregunta por la promoción del mes</a></p>
       </div>
       <figure class="campaign-photo reveal" style="margin:0">
-        <img src="assets/fotos/cabina-icon.jpg" alt="Cabina I.C.O.N. Touch Therapy en Estética Conchita" loading="lazy">
-        <figcaption>Cabina I.C.O.N. Touch Therapy</figcaption>
+        <img data-foto="promocion" src="assets/fotos/cabina-icon.jpg" alt="Cabina I.C.O.N. Touch Therapy en Estética Conchita" loading="lazy" style="--x:50%;--y:50%">
+        <figcaption data-foto-etiqueta="promocion">Cabina I.C.O.N. Touch Therapy</figcaption>
       </figure>
       <div class="timeline reveal">
         <div><strong>Septiembre · Detox</strong>Reset para el cabello después del verano.</div>
